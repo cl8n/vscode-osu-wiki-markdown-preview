@@ -121,4 +121,10 @@ body {
 	--hsl-b4: var(--base-hue), 10%, 20%;
 	--hsl-b5: var(--base-hue), 10%, 15%;
 	--hsl-b6: var(--base-hue), 10%, 10%;
+
+	--hsl-pink-2: 333, 80%, 60%;
+	--hsl-blue-2: 200, 80%, 60%;
+	--hsl-lime-2: 90, 80%, 60%;
+	--hsl-orange-2: 45, 80%, 60%;
+	--hsl-red-2: 360, 80%, 60%;
 }

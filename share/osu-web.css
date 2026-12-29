@@ -206,6 +206,43 @@
 	font-size: 14px;
 }
 
+.osu-md__alert {
+	padding: 5px 15px;
+	margin: var(--paragraph-space) 0;
+	border-left: 4px solid;
+	border-left-color: var(--alert-colour);
+}
+
+.osu-md__alert--note {
+	--alert-icon: url("./icons/info-circle.svg");
+	--alert-colour: hsla(var(--hsl-blue-2), 75%);
+}
+
+.osu-md__alert--tip {
+	--alert-icon: url("./icons/lightbulb.svg");
+	--alert-colour: hsla(var(--hsl-lime-2), 75%);
+}
+
+.osu-md__alert--notice {
+	--alert-icon: url("./icons/bullhorn.svg");
+	--alert-colour: hsla(var(--hsl-pink-2), 75%);
+}
+
+.osu-md__alert--warning {
+	--alert-icon: url("./icons/exclamation.svg");
+	--alert-colour: hsla(var(--hsl-red-2), 75%);
+}
+
+.osu-md__alert--caution {
+	--alert-icon: url("./icons/exclamation-triangle.svg");
+	--alert-colour: hsla(var(--hsl-orange-2), 75%);
+}
+
+.osu-md__alert:has(.osu-md__paragraph:not(:only-child)),
+.osu-md__alert:has(br) {
+	padding: 10px 15px;
+}
+
 .osu-md__figure-caption {
 	margin-top: 5px;
 	font-style: normal;
@@ -396,6 +433,31 @@
 	flex: 1;
 	min-width: 0;
 	line-height: inherit;
+}
+
+.osu-md__alert > .osu-md__paragraph:first-child > strong:first-of-type {
+	display: inline-block;
+	color: var(--alert-colour);
+}
+
+.osu-md__alert > .osu-md__paragraph:first-child > strong:first-of-type:has(+ br) {
+	margin-bottom: 5px;
+}
+
+.osu-md__alert > .osu-md__paragraph:first-child > strong:first-of-type::before {
+	content: "";
+	display: inline-block;
+	width: 1.25em;
+	height: 1em;
+	vertical-align: -0.125em;
+	background-color: currentColor;
+	-webkit-mask: var(--alert-icon) center / contain no-repeat;
+	mask: var(--alert-icon) center / contain no-repeat;
+	margin-right: 5px;
+}
+
+.osu-md__alert > .osu-md__paragraph:last-child {
+	margin-bottom: 0;
 }
 
 .osu-md__table {

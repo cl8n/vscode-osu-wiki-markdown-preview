@@ -3,6 +3,7 @@ import containerPlugin from 'markdown-it-container';
 import footnotePlugin from 'markdown-it-footnote';
 import commentSkipPlugin from './commentSkipPlugin';
 import imageFigurePlugin from './imageFigurePlugin';
+import osuAlertPlugin from './osuAlertPlugin';
 import osuClassNamesPlugin from './osuClassNamesPlugin';
 import osuFlagPlugin from './osuFlagPlugin';
 import osuFootnotePlugin from './osuFootnotePlugin';
@@ -27,6 +28,7 @@ export function activate() {
 						return params.trim().split(' ', 2)[0].toLowerCase() === 'infobox';
 					},
 				} as containerPlugin.ContainerOpts)
+				.use(osuAlertPlugin)
 				.use(imageFigurePlugin)
 				.use(footnotePlugin)
 				.use(osuFootnotePlugin)
